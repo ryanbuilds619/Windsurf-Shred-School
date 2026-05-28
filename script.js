@@ -371,6 +371,20 @@ const badges = [
     }
 ];
 
+// Fake Leaderboard Data - Dell Inspired Punny Names
+const fakeLeaderboardData = [
+    { rank: 1, name: 'Michael Dell-boy', xp: 15420, level: 42, avatar: '🏆' },
+    { rank: 2, name: 'Dell-icious Dave', xp: 12850, level: 38, avatar: '🌊' },
+    { rank: 3, name: 'Dell-ivery Dan', xp: 11200, level: 35, avatar: '🏄' },
+    { rank: 4, name: 'Dell-lightful Deb', xp: 9850, level: 32, avatar: '🎯' },
+    { rank: 5, name: 'Dell-signer Dave', xp: 8720, level: 29, avatar: '🎨' },
+    { rank: 6, name: 'Dell-veloper Diana', xp: 7650, level: 27, avatar: '💻' },
+    { rank: 7, name: 'Dell-ployer Doug', xp: 6480, level: 24, avatar: '🚀' },
+    { rank: 8, name: 'Dell-ivery Derek', xp: 5320, level: 21, avatar: '📦' },
+    { rank: 9, name: 'Dell-uxe Dana', xp: 4150, level: 18, avatar: '✨' },
+    { rank: 10, name: 'Dell-ite Diane', xp: 2980, level: 15, avatar: '💎' }
+];
+
 // API Functions
 async function register(username, email, password) {
     try {
@@ -512,6 +526,7 @@ async function init() {
     renderQuests('all');
     renderBadges();
     renderAchievements();
+    renderLeaderboard();
     setupEventListeners();
     checkStreak();
 }
@@ -630,6 +645,35 @@ function renderAchievements() {
         `;
         
         achievementLog.appendChild(achievementItem);
+    });
+}
+
+// Leaderboard Rendering
+function renderLeaderboard() {
+    const leaderboardList = document.getElementById('leaderboardList');
+    leaderboardList.innerHTML = '';
+    
+    fakeLeaderboardData.forEach(player => {
+        const leaderboardItem = document.createElement('div');
+        leaderboardItem.className = 'leaderboard-item';
+        
+        // Check if this is the current user
+        const isCurrentUser = currentUser && player.name === currentUser.username;
+        if (isCurrentUser) {
+            leaderboardItem.classList.add('current-user');
+        }
+        
+        leaderboardItem.innerHTML = `
+            <div class="leaderboard-rank">${player.rank}</div>
+            <div class="leaderboard-avatar">${player.avatar}</div>
+            <div class="leaderboard-info">
+                <div class="leaderboard-name">${player.name}</div>
+                <div class="leaderboard-xp"><span class="leaderboard-xp-value">${player.xp.toLocaleString()}</span> Shred Points</div>
+            </div>
+            <div class="leaderboard-level">Lvl ${player.level}</div>
+        `;
+        
+        leaderboardList.appendChild(leaderboardItem);
     });
 }
 
