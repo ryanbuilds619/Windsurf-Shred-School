@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windsurf Shred School - Master Your Workflow</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Auth Modal -->
+        <div class="modal" id="authModal">
+            <div class="modal-content auth-modal">
+                <div class="modal-header">
+                    <h2 id="authModalTitle">🏄 Catch Your First Wave</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login">Login</button>
+                        <button class="auth-tab" data-tab="register">Register</button>
+                    </div>
+                    <form id="authForm" class="auth-form">
+                        <div class="form-group" id="emailGroup" style="display: none;">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="your.email@dell.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" placeholder="surfer_dude" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary auth-submit-btn" id="authSubmitBtn">Login</button>
+                    </form>
+                    <p class="auth-error" id="authError"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header with User Stats -->
+        <header class="game-header">
+            <div class="header-left">
+                <h1 class="app-title">🏄 Windsurf Shred School</h1>
+                <p class="app-subtitle">Dude, you're getting a Dell! Ride the Waves of Product Management</p>
+            </div>
+            <div class="header-right">
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span class="username-display" id="usernameDisplay">surfer_dude</span>
+                    <button class="btn btn-logout" id="logoutBtn">Logout</button>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">🌊</span>
+                        <span class="stat-value" id="streakCount">0</span>
+                        <span class="stat-label">Wave Streak</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🏄</span>
+                        <span class="stat-value" id="totalXP">0</span>
+                        <span class="stat-label">Total Shred Points</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-value" id="levelDisplay">1</span>
+                        <span class="stat-label">Surfer Level</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="xpProgressBar"></div>
+            </div>
+            <div class="progress-text">
+                <span id="currentXP">0</span> / <span id="xpToNextLevel">100</span> Shred Points to Level <span id="nextLevel">2</span>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <main class="main-content">
+            <!-- Quest Board -->
+            <section class="game-section quest-section">
+                <h2 class="section-title">🏄‍♂️ Wave Board</h2>
+                <div class="quest-categories">
+                    <button class="category-btn active" data-category="all">All Waves</button>
+                    <button class="category-btn" data-category="basics">Paddle Out</button>
+                    <button class="category-btn" data-category="prd">PRD Swells</button>
+                    <button class="category-btn" data-category="prototype">Prototype Tubes</button>
+                    <button class="category-btn" data-category="advanced">Big Wave Riding</button>
+                </div>
+                <div class="quest-list" id="questList"></div>
+            </section>
+
+            <!-- Badge Collection -->
+            <section class="game-section badge-section">
+                <h2 class="section-title">🏅 Shred Trophy Collection</h2>
+                <div class="badge-grid" id="badgeGrid"></div>
+            </section>
+
+            <!-- Active Quest Details -->
+            <section class="game-section active-quest-section">
+                <h2 class="section-title">🎯 Current Wave</h2>
+                <div class="active-quest-card" id="activeQuestCard">
+                    <div class="quest-placeholder">
+                        <p>Dude, pick a wave from the Wave Board and start shredding!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievement Log -->
+            <section class="game-section achievement-section">
+                <h2 class="section-title">📜 Shred Log</h2>
+                <div class="achievement-list" id="achievementLog"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <p>Dude, you're getting a Dell! 🏄 Built with Dell Design System vibes for radical Product Managers.</p>
+        </footer>
+    </div>
+
+    <!-- Quest Completion Modal -->
+    <div class="modal" id="completionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎉 Wave Crushed, Dude!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="reward-summary">
+                    <div class="reward-item">
+                        <span class="reward-icon">🏄</span>
+                        <span class="reward-value" id="modalXP">+50 Shred Points</span>
+                    </div>
+                    <div class="reward-item">
+                        <span class="reward-icon">🏅</span>
+                        <span class="reward-value" id="modalBadge">New Trophy!</span>
+                    </div>
+                </div>
+                <p class="completion-message" id="completionMessage">Totally gnarly, dude! You crushed that wave!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="modalContinueBtn">Keep Shredding</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
